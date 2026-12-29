@@ -8,10 +8,9 @@ while (true)
 {
     Console.WriteLine("\n Coffee Shop Product Management System \n =====================================");
     Console.WriteLine("1. View All Products");
-    Console.WriteLine("2. Search Products");
-    Console.WriteLine("3. Add New Product");
-    Console.WriteLine("4. Update Product");
-    Console.WriteLine("5. Delete Product");
+    Console.WriteLine("2. Add New Product");
+    Console.WriteLine("3. Update Product");
+    Console.WriteLine("4. Delete Product");
     Console.WriteLine("0. Exit");
     Console.Write("Select an option: ");
 
@@ -23,24 +22,20 @@ while (true)
             ViewAll(dapperService);
             break;
         case "2":
-            SearchProducts(dapperService);
-            break;
-        case "3":
             AddProduct(dapperService);
             break;
-        case "4":
+        case "3":
             UpdateProduct(dapperService);
             break;
-        case "5":
+        case "4":
             DeleteProduct(dapperService);
             break;
         case "0":
             return;
         default:
-            Console.WriteLine($"Invalid option: '{choice}'. Please try again.");
+            Console.WriteLine("Invalid option. Please try again.");
             break;
     }
-
     Console.WriteLine("\nPress any key to continue...");
     Console.ReadKey();
     Console.Clear();
@@ -51,16 +46,6 @@ void ViewAll(DapperService service)
     var products = service.GetAll();
     PrintProducts(products);
 }
-
-void SearchProducts(DapperService service)
-{
-    Console.Write("Enter keyword (Name or Category): ");
-    string keyword = Console.ReadLine() ?? string.Empty;
-
-    var products = service.SearchByName(keyword);
-    PrintProducts(products);
-}
-
 void AddProduct(DapperService service)
 {
     Console.Write("Product Name: ");
@@ -151,8 +136,8 @@ void PrintProducts(List<ProductDto> products)
         return;
     }
 
-    Console.WriteLine("\nNo | Name | Category | Price (MMK) | Stock");
-    Console.WriteLine("----------------------------------------------");
+    Console.WriteLine("\nNo | Name | Category | Price | Stock");
+    Console.WriteLine("--------------------------------------");
     for (int i = 0; i < products.Count; i++)
     {
         var p = products[i];
